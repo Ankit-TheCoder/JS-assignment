@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JS-HANDSON – Basics & Iteration (Interactive)</title>
+  <style>
+    :root{
+      --bg:#0f172a;        /* slate-900 */
+      --card:#111827;      /* gray-900 */
+      --muted:#94a3b8;     /* slate-400 */
+      --text:#e5e7eb;      /* gray-200 */
+      --accent:#22d3ee;    /* cyan-400 */
+      --accent-2:#a78bfa;  /* violet-400 */
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#0b1220,#0f172a 30%,#0b1220);font:16px/1.5 system-ui,Segoe UI,Roboto,Helvetica,Arial;color:var(--text)}
+    header{position:sticky;top:0;background:rgba(15,23,42,.75);backdrop-filter: blur(8px);border-bottom:1px solid rgba(255,255,255,.06);z-index:10}
+    .wrap{max-width:1100px;margin:0 auto;padding:18px}
+    h1{margin:0 0 8px;font-size: clamp(22px,3.6vw,36px);letter-spacing:.3px}
+    p.lead{margin:0;color:var(--muted)}
+    .grid{display:grid;gap:16px;grid-template-columns: repeat(auto-fill,minmax(300px,1fr));padding:22px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:16px;box-shadow: 0 8px 26px rgba(0,0,0,.35)}
+    .title{display:flex;align-items:center;gap:10px;margin:0 0 8px}
+    .title .tag{font-size:12px;color:var(--bg);background:linear-gradient(90deg,var(--accent),var(--accent-2));padding:2px 8px;border-radius:999px;font-weight:700}
+    .title h2{margin:0;font-size:18px}
+    label{font-size:12px;color:var(--muted);display:block;margin:6px 0 4px}
+    input[type="number"], input[type="text"], textarea, select{width:100%;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#0b1020;color:var(--text);outline:none}
+    .row{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+    .btn{margin-top:10px;display:inline-block;padding:9px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));color:var(--text);cursor:pointer;font-weight:600}
+    .btn:hover{transform:translateY(-1px)}
+    .out{margin-top:10px;padding:10px 12px;border-radius:12px;background:#0b1220;border:1px solid rgba(255,255,255,.08);min-height:42px;white-space:pre-wrap}
+    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;}
+    footer{color:var(--muted);padding:18px;text-align:center}
+    .small{font-size:12px;color:var(--muted)}
+    .note{font-size:12px;color:#cbd5e1;margin-top:6px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>JS‑HANDSON – Basics & Iteration (Interactive Showcase)</h1>
+      <p class="lead">Enter inputs for each problem to see the result rendered instantly on this page.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h2 class="mono" style="margin:10px 0 0">Basics</h2>
+    <div class="grid" id="basics">
+      <!-- 1. Divisible by 6 and 9 (both) -->
+      <section class="card" id="q1">
+        <div class="title"><span class="tag">#1</span><h2>Divisible by 6 and 9?</h2></div>
+        <label>Number</label>
+        <input type="number" id="n1" placeholder="e.g., 36" />
+        <button class="btn" onclick="checkDivisible()">Check</button>
+        <div class="out" id="o1"></div>
+        <div class="note">Checks divisibility by <b>both</b> 6 and 9 (i.e., by 18).</div>
+      </section>
+
+      <!-- 2. Voting eligibility -->
+      <section class="card" id="q2">
+        <div class="title"><span class="tag">#2</span><h2>Voting Eligibility</h2></div>
+        <label>Age (years)</label>
+        <input type="number" id="age" placeholder="e.g., 18" />
+        <button class="btn" onclick="checkVote()">Check</button>
+        <div class="out" id="o2"></div>
+      </section>
+
+      <!-- 3. Relational operators -->
+      <section class="card" id="q3">
+        <div class="title"><span class="tag">#3</span><h2>Relational Operators (X vs Y)</h2></div>
+        <div class="row">
+          <div>
+            <label>X</label>
+            <input type="number" id="rx" placeholder="e.g., 4" />
+          </div>
+          <div>
+            <label>Y</label>
+            <input type="number" id="ry" placeholder="e.g., 7" />
+          </div>
+        </div>
+        <button class="btn" onclick="relate()">Compare</button>
+        <div class="out" id="o3"></div>
+      </section>
+
+      <!-- 4. Grading (switch) -->
+      <section class="card" id="q4">
+        <div class="title"><span class="tag">#4</span><h2>Grade (Switch on Ranges)</h2></div>
+        <label>Marks out of 50</label>
+        <input type="number" id="marks" placeholder="0 – 50" />
+        <button class="btn" onclick="gradeSwitch()">Get Grade</button>
+        <div class="out" id="o4"></div>
+        <div class="note">Ranges per prompt: 0–10: E, 11–20: D, 21–30: C, 31–40: B, 41–50: A.</div>
+      </section>
+
+      <!-- 5. Character to value lookup -->
+      <section class="card" id="q5">
+        <div class="title"><span class="tag">#5</span><h2>Character → Value (Lookup)</h2></div>
+        <label>Character (P/p, Z/z, E/e, D/d)</label>
+        <input type="text" id="ch" maxlength="1" placeholder="e.g., p" />
+        <button class="btn" onclick="charLookup()">Find</button>
+        <div class="out" id="o5"></div>
+      </section>
+
+      <!-- 6. Largest of three (or all same) -->
+      <section class="card" id="q6">
+        <div class="title"><span class="tag">#6</span><h2>Largest of Three</h2></div>
+        <div class="row">
+          <div><label>A</label><input type="number" id="l1"/></div>
+          <div><label>B</label><input type="number" id="l2"/></div>
+        </div>
+        <div class="row">
+          <div><label>C</label><input type="number" id="l3"/></div>
+        </div>
+        <button class="btn" onclick="largestOfThree()">Evaluate</button>
+        <div class="out" id="o6"></div>
+      </section>
+
+      <!-- 7. Second smallest among three distinct -->
+      <section class="card" id="q7">
+        <div class="title"><span class="tag">#7</span><h2>Second Smallest (3 distinct)</h2></div>
+        <div class="row">
+          <div><label>X</label><input type="number" id="s1"/></div>
+          <div><label>Y</label><input type="number" id="s2"/></div>
+        </div>
+        <div class="row">
+          <div><label>Z</label><input type="number" id="s3"/></div>
+        </div>
+        <button class="btn" onclick="secondSmallest()">Find</button>
+        <div class="out" id="o7"></div>
+      </section>
+
+      <!-- 8. Triangle type (acute/obtuse) -->
+      <section class="card" id="q8">
+        <div class="title"><span class="tag">#8</span><h2>Triangle: Acute or Obtuse?</h2></div>
+        <div class="row">
+          <div><label>Angle A (°)</label><input type="number" id="ta"/></div>
+          <div><label>Angle B (°)</label><input type="number" id="tb"/></div>
+        </div>
+        <div class="row">
+          <div><label>Angle C (°)</label><input type="number" id="tc"/></div>
+        </div>
+        <button class="btn" onclick="triangleType()">Check</button>
+        <div class="out" id="o8"></div>
+        <div class="note">If angles don't sum to 180°, it's invalid. If none ≥90°, it's acute; if one &gt; 90°, it's obtuse; exactly 90° → right.</div>
+      </section>
+    </div>
+
+    <h2 class="mono" style="margin:10px 0 0">Iteration Statements</h2>
+    <div class="grid" id="iters">
+      <!-- I1. Count digits -->
+      <section class="card" id="i1">
+        <div class="title"><span class="tag">I‑1</span><h2>Count Digits</h2></div>
+        <label>Number</label>
+        <input type="text" id="dnum" placeholder="e.g., -12030" />
+        <button class="btn" onclick="countDigits()">Count</button>
+        <div class="out" id="io1"></div>
+      </section>
+
+      <!-- I2. Count 5s -->
+      <section class="card" id="i2">
+        <div class="title"><span class="tag">I‑2</span><h2>Count of digit 5</h2></div>
+        <label>Number</label>
+        <input type="text" id="fnum" placeholder="e.g., 5054515" />
+        <button class="btn" onclick="countFives()">Count</button>
+        <div class="out" id="io2"></div>
+      </section>
+
+      <!-- I3. Sum of even numbers up to N -->
+      <section class="card" id="i3">
+        <div class="title"><span class="tag">I‑3</span><h2>Sum of Even Numbers up to N</h2></div>
+        <label>N</label>
+        <input type="number" id="evenN" placeholder="e.g., 10" />
+        <button class="btn" onclick="sumEvenToN()">Compute</button>
+        <div class="out" id="io3"></div>
+      </section>
+
+      <!-- I4. Sum of digits -->
+      <section class="card" id="i4">
+        <div class="title"><span class="tag">I‑4</span><h2>Sum of Digits</h2></div>
+        <label>Number</label>
+        <input type="text" id="sdnum" placeholder="e.g., 90210" />
+        <button class="btn" onclick="sumOfDigits()">Sum</button>
+        <div class="out" id="io4"></div>
+      </section>
+
+      <!-- I5. Asterisk pattern -->
+      <section class="card" id="i5">
+        <div class="title"><span class="tag">I‑5</span><h2>Asterisk Pattern</h2></div>
+        <label>Lines</label>
+        <input type="number" id="lines" placeholder="e.g., 5" />
+        <button class="btn" onclick="asteriskPattern()">Print</button>
+        <div class="out mono" id="io5"></div>
+      </section>
+
+      <!-- I6. Prime check -->
+      <section class="card" id="i6">
+        <div class="title"><span class="tag">I‑6</span><h2>Prime Number?</h2></div>
+        <label>Number</label>
+        <input type="number" id="pnum" placeholder="e.g., 29" />
+        <button class="btn" onclick="isPrimeUI()">Check</button>
+        <div class="out" id="io6"></div>
+      </section>
+
+      <!-- I7. Print 1..N -->
+      <section class="card" id="i7">
+        <div class="title"><span class="tag">I‑7</span><h2>Print 1..N</h2></div>
+        <label>N</label>
+        <input type="number" id="nlist" placeholder="e.g., 12" />
+        <button class="btn" onclick="printToN()">Print</button>
+        <div class="out mono" id="io7"></div>
+      </section>
+
+      <!-- I8. Multiplication table -->
+      <section class="card" id="i8">
+        <div class="title"><span class="tag">I‑8</span><h2>Multiplication Table (×1..×10)</h2></div>
+        <label>Number</label>
+        <input type="number" id="tval" placeholder="e.g., 7" />
+        <button class="btn" onclick="printTable()">Generate</button>
+        <div class="out mono" id="io8"></div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    // ---------- Helpers ----------
+    const byId = (id) => document.getElementById(id);
+    const setOut = (id, msg) => byId(id).textContent = msg;
+
+    // #1 Divisible by 6 and 9 (i.e., by 18)
+    function checkDivisible(){
+      const n = Number(byId('n1').value);
+      if (!Number.isFinite(n)) return setOut('o1','Enter a valid number.');
+      const ok = n % 6 === 0 && n % 9 === 0; // equivalently: n % 18 === 0
+      setOut('o1', ok ? `${n} is divisible by both 6 and 9.` : `${n} is NOT divisible by both 6 and 9.`);
+    }
+
+    // #2 Voting eligibility (>=18)
+    function checkVote(){
+      const age = Number(byId('age').value);
+      if (!Number.isFinite(age) || age < 0) return setOut('o2','Enter a valid non-negative age.');
+      setOut('o2', age >= 18 ? 'Eligible to vote.' : 'Not eligible to vote.');
+    }
+
+    // #3 Relational operators
+    function relate(){
+      const x = Number(byId('rx').value); const y = Number(byId('ry').value);
+      if (!Number.isFinite(x) || !Number.isFinite(y)) return setOut('o3','Enter valid numbers.');
+      let ans = x < y ? 'X < Y' : x > y ? 'X > Y' : 'X = Y';
+      setOut('o3', ans);
+    }
+
+    // #4 Grading with switch(true)
+    function gradeSwitch(){
+      const m = Number(byId('marks').value);
+      if (!Number.isFinite(m) || m < 0 || m > 50) return setOut('o4','Enter marks in range 0–50.');
+      let grade = 'E';
+      switch(true){
+        case m <= 10: grade = 'E'; break;
+        case m <= 20: grade = 'D'; break;
+        case m <= 30: grade = 'C'; break;
+        case m <= 40: grade = 'B'; break;
+        default: grade = 'A';
+      }
+      setOut('o4', `Grade: ${grade}`);
+    }
+
+    // #5 Character lookup
+    function charLookup(){
+      const c = (byId('ch').value || '').trim();
+      if (c.length !== 1) return setOut('o5','Enter exactly one character.');
+      const map = {
+        'P': 'PrepBytes','p':'PrepBytes',
+        'Z':'Zenith','z':'Zenith',
+        'E':'Expert Coder','e':'Expert Coder',
+        'D':'Data Structure','d':'Data Structure'
+      };
+      setOut('o5', map[c] || 'Invalid character. Use P/p, Z/z, E/e, or D/d.');
+    }
+
+    // #6 Largest of three (or all equal)
+    function largestOfThree(){
+      const a = Number(byId('l1').value), b = Number(byId('l2').value), c = Number(byId('l3').value);
+      if (![a,b,c].every(Number.isFinite)) return setOut('o6','Enter all three numbers.');
+      if (a === b && b === c) return setOut('o6','All numbers are equal.');
+      const max = Math.max(a,b,c);
+      setOut('o6', `Largest: ${max}`);
+    }
+
+    // #7 Second smallest among three distinct
+    function secondSmallest(){
+      const arr = [Number(byId('s1').value), Number(byId('s2').value), Number(byId('s3').value)];
+      if (!arr.every(Number.isFinite)) return setOut('o7','Enter all three integers.');
+      const uniq = new Set(arr);
+      if (uniq.size !== 3) return setOut('o7','Numbers must be distinct.');
+      arr.sort((x,y)=>x-y);
+      setOut('o7', `Second smallest: ${arr[1]}`);
+    }
+
+    // #8 Triangle: acute vs obtuse
+    function triangleType(){
+      const A = Number(byId('ta').value), B = Number(byId('tb').value), C = Number(byId('tc').value);
+      if (![A,B,C].every(Number.isFinite)) return setOut('o8','Enter all three angles.');
+      if (A <= 0 || B <= 0 || C <= 0) return setOut('o8','Angles must be positive.');
+      if (A + B + C !== 180) return setOut('o8','Invalid triangle (angles must sum to 180°).');
+      if (A === 90 || B === 90 || C === 90) return setOut('o8','Right triangle (neither acute nor obtuse).');
+      const anyObtuse = A > 90 || B > 90 || C > 90;
+      setOut('o8', anyObtuse ? 'Obtuse triangle.' : 'Acute triangle.');
+    }
+
+    // ---------- Iterations ----------
+
+    // I-1 Count digits (integers). 0 -> 1 digit. Ignore sign and decimals.
+    function countDigits(){
+      let s = (byId('dnum').value || '').trim();
+      if (!s) return setOut('io1','Enter a number.');
+      // Remove sign and non-digits; consider integer part only
+      if (s[0] === '+' || s[0] === '-') s = s.slice(1);
+      const intPart = s.split('.')[0].replace(/\D/g,'');
+      if (intPart.length === 0) return setOut('io1','Enter a valid integer.');
+      setOut('io1', `Digit count: ${intPart === '' ? 0 : intPart.length}`);
+    }
+
+    // I-2 Count of digit 5
+    function countFives(){
+      let s = (byId('fnum').value || '').trim();
+      if (!s) return setOut('io2','Enter a number.');
+      s = s.replace(/[^0-9]/g,'');
+      const count = (s.match(/5/g) || []).length;
+      setOut('io2', `Occurrences of 5: ${count}`);
+    }
+
+    // I-3 Sum of even numbers up to N
+    function sumEvenToN(){
+      const N = Number(byId('evenN').value);
+      if (!Number.isInteger(N) || N < 1) return setOut('io3','Enter a positive integer N.');
+      const k = Math.floor(N/2); // number of even terms
+      const sum = k * (k + 1);   // sum of first k even numbers = 2+4+...+2k = k(k+1)
+      setOut('io3', `Sum of even numbers 1..${N}: ${sum}`);
+    }
+
+    // I-4 Sum of digits (supports negatives)
+    function sumOfDigits(){
+      let s = (byId('sdnum').value || '').trim();
+      if (!s) return setOut('io4','Enter a number.');
+      const digits = s.replace(/\D/g,'');
+      if (!digits) return setOut('io4','No digits found.');
+      const sum = [...digits].reduce((a,c)=>a + Number(c), 0);
+      setOut('io4', `Sum of digits: ${sum}`);
+    }
+
+    // I-5 Asterisk pattern
+    function asteriskPattern(){
+      const n = Number(byId('lines').value);
+      if (!Number.isInteger(n) || n < 1) return setOut('io5','Enter a positive integer.');
+      let out = '';
+      for (let i=1;i<=n;i++){
+        out += '*'.repeat(i) + (i<n ? '\n' : '');
+      }
+      setOut('io5', out);
+    }
+
+    // I-6 Prime check (n>=2)
+    function isPrime(n){
+      if (!Number.isInteger(n) || n < 2) return false;
+      if (n % 2 === 0) return n === 2;
+      const r = Math.floor(Math.sqrt(n));
+      for (let d=3; d<=r; d+=2){
+        if (n % d === 0) return false;
+      }
+      return true;
+    }
+    function isPrimeUI(){
+      const n = Number(byId('pnum').value);
+      if (!Number.isInteger(n) || n < 0) return setOut('io6','Enter a non-negative integer.');
+      setOut('io6', isPrime(n) ? `${n} is prime.` : `${n} is not prime.`);
+    }
+
+    // I-7 Print 1..N
+    function printToN(){
+      const N = Number(byId('nlist').value);
+      if (!Number.isInteger(N) || N < 1) return setOut('io7','Enter a positive integer.');
+      let s = '';
+      for (let i=1;i<=N;i++) s += (i===1?'':', ') + i;
+      setOut('io7', s);
+    }
+
+    // I-8 Multiplication table 1..10
+    function printTable(){
+      const n = Number(byId('tval').value);
+      if (!Number.isFinite(n)) return setOut('io8','Enter a valid number.');
+      let s = '';
+      for (let i=1;i<=10;i++) s += `${n} × ${i} = ${n*i}` + (i<10?'\n':'');
+      setOut('io8', s);
+    }
+  </script>
+</body>
+</html>
